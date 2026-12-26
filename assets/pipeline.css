@@ -1,0 +1,188 @@
+/* The cleaning pipeline: a raw export, cleaned a step at a time.
+   The finished table and chart are written in assets/pipeline.js; without script
+   the raw table in the HTML stays as it is. */
+
+.pipeline{
+  max-width:56rem;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--bg);
+  overflow:hidden;
+}
+.pipe-top{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5rem 1rem;
+  padding:.85rem 1.1rem;
+  border-bottom:1px solid var(--line);
+}
+.pipe-file{color:var(--text)}
+.pipe-badge{
+  padding:.15rem .7rem;
+  border:1px solid var(--line);
+  border-radius:999px;
+  transition:color .3s,border-color .3s;
+}
+.pipe-badge.ok{color:var(--ok);border-color:var(--ok)}
+
+.pipe-steps{
+  display:flex;
+  padding:.6rem .6rem 0;
+  gap:.25rem;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.pipe-steps::-webkit-scrollbar{display:none}
+.pipe-steps button{
+  flex:1 0 auto;
+  padding:.6rem .9rem;
+  border:0;
+  border-bottom:2px solid transparent;
+  border-radius:6px 6px 0 0;
+  background:none;
+  color:var(--muted);
+  font-family:var(--font-mono);
+  font-size:.875rem;
+  cursor:pointer;
+  transition:color .15s var(--ease-control),background-color .15s var(--ease-control),border-color .15s var(--ease-control);
+}
+.pipe-steps button:hover{color:var(--text);background:var(--surface-2)}
+.pipe-steps button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--signal)}
+.pipe-steps button:focus-visible{outline-offset:-2px}
+
+.pipe-view{position:relative;min-height:17.5rem;padding:.5rem 1.1rem 1rem}
+.pipe-table{
+  width:100%;
+  border-collapse:collapse;
+  font-family:var(--font-mono);
+  font-size:.875rem;
+  font-variant-numeric:tabular-nums;
+}
+.pipe-table th{
+  padding:.6rem .6rem;
+  color:var(--muted);
+  font-weight:400;
+  font-size:.75rem;
+  letter-spacing:.06em;
+  text-align:left;
+  border-bottom:1px solid var(--line);
+}
+.pipe-table td{
+  padding:.42rem .6rem;
+  color:var(--text-2);
+  white-space:nowrap;
+  transition:color .2s;
+}
+.pipe-table td.num{text-align:right}
+.pipe-table tr.gone{display:none}
+.pipe-table td.num{text-align:right}
+.pipe-table tr .why{
+  padding:0 .4rem 0 .9rem;
+  color:var(--bad);
+  font-size:.75rem;
+  text-align:right;
+  white-space:nowrap;
+}
+.pipe-table tr .why.ok{color:var(--ok)}
+
+.pipe-chart{
+  position:absolute;
+  left:1.1rem;right:1.1rem;top:.5rem;bottom:1rem;
+  width:calc(100% - 2.2rem);
+  height:calc(100% - 1.5rem);
+  opacity:0;
+  pointer-events:none;
+}
+.pipe-chart text{
+  font-family:var(--font-mono);
+  font-size:11px;
+  fill:var(--muted);
+}
+.pipe-chart .val{fill:var(--text)}
+.pipe-chart .bar{fill:var(--noise);transform-box:fill-box;transform-origin:left center}
+.pipe-chart .mean{stroke:var(--signal);stroke-width:1.5;stroke-dasharray:4 4}
+
+.pipe-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:.8rem 1.1rem;
+  border-top:1px solid var(--line);
+}
+.pipe-note{color:var(--text-2)}
+.pipe-play{
+  flex:none;
+  padding:.4rem 1rem;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:transparent;
+  color:var(--text);
+  font-family:var(--font-mono);
+  font-size:.8125rem;
+  cursor:pointer;
+  transition:border-color .15s var(--ease-control),transform .1s var(--ease-control);
+}
+.pipe-play:hover{border-color:var(--text)}
+.pipe-play:active{transform:scale(.97)}
+
+/* the grid the script draws: same columns as the table, plus a reason column */
+.pipe-grid{display:block}
+.pipe-grid [role="row"]{
+  display:grid;
+  grid-template-columns:1.25fr 1.25fr .9fr 1.45fr minmax(5.5rem,auto);
+  align-items:center;
+  font-family:var(--font-mono);
+  font-size:.875rem;
+  font-variant-numeric:tabular-nums;
+  overflow:hidden;
+}
+.pipe-grid [role="columnheader"]{
+  padding:.6rem .6rem;
+  color:var(--muted);
+  font-size:.75rem;
+  letter-spacing:.06em;
+  text-align:left;
+  border-bottom:1px solid var(--line);
+}
+.pipe-grid [role="cell"]{
+  padding:.42rem .6rem;
+  color:var(--text-2);
+  white-space:nowrap;
+  transition:color .2s,background-color .2s;
+}
+.pipe-grid [role="cell"].num{text-align:right}
+.pipe-grid [role="cell"].hot{color:var(--text);background:var(--signal)}
+.pipe-grid [role="cell"].warn{color:var(--bad);text-decoration:line-through wavy var(--bad)}
+.pipe-grid [role="cell"].why{padding:0 .4rem 0 .9rem;color:var(--bad);font-size:.75rem;text-align:right}
+.pipe-grid [role="cell"].why.ok{color:var(--ok)}
+
+@media(max-width:600px){
+  .pipe-view{padding:.25rem .6rem .75rem;min-height:14.5rem}
+  .pipe-steps{padding:.5rem .5rem 0;gap:0}
+  .pipe-steps button{flex:1 1 0;padding:.6rem .2rem;font-size:.8125rem}
+  .pipe-grid [role="row"]{font-size:.75rem}
+  .pipe-grid [role="cell"]{padding:.42rem .3rem}
+  .pipe-grid [role="columnheader"]{padding:.5rem .3rem;font-size:.6875rem}
+  .pipe-grid [role="cell"].why{padding:0 .15rem 0 .4rem;font-size:.6875rem}
+  .pipe-top,.pipe-foot{padding-left:.7rem;padding-right:.7rem}
+  .pipe-table td{padding:.4rem .3rem}
+  .pipe-table th{padding:.5rem .3rem}
+  .pipe-table tr .why{display:none}
+}
+
+/* narrow phones: the reason drops to a second line under each row */
+@media(max-width:480px){
+  .pipe-grid [role="row"]{grid-template-columns:1.1fr 1.1fr .8fr 1.3fr;row-gap:.15rem}
+  .pipe-grid [role="row"]:first-child [role="columnheader"]:last-child{display:none}
+  .pipe-grid [role="cell"].why{grid-column:1 / -1;padding:0 .3rem;text-align:left}
+  .pipe-grid [role="cell"]{padding-top:.3rem;padding-bottom:.1rem}
+  .pipe-grid [role="cell"].why{padding-top:0;padding-bottom:.4rem}
+  .pipe-grid [role="cell"].why:empty{display:none}
+}
+
+/* without script the raw table in the HTML stays, and there is nothing to click */
+html:not(.js) .pipe-steps,html:not(.js) .pipe-play{display:none}
+html.js .pipe-table{display:none}

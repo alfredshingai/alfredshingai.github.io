@@ -4,18 +4,18 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="robots" content="noindex"/>
+  <meta name="theme-color" content="#070d19"/>
   <title>404 · Alfred Shingai</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="assets/fonts/fonts.css"/>
   <link rel="icon" href="favicon.ico"/>
   <link rel="stylesheet" href="style.css"/>
   <link rel="stylesheet" href="assets/site.css"/>
   <script>
     (function () {
-      if ((localStorage.getItem('theme') || 'dark') === 'light') {
-        document.documentElement.classList.add('light-mode');
-      }
+      var html = document.documentElement;
+      html.classList.add('js');
+      if ((localStorage.getItem('theme') || 'dark') === 'light') html.classList.add('light-mode');
     })();
   </script>
 </head>
@@ -24,33 +24,31 @@
 <div id="scroll-progress" aria-hidden="true"></div>
 
 <nav>
-  <div class="nav-left">
-    <a href="index.html" class="nav-name">alfred shingai</a>
-  </div>
-  <div class="nav-right">
-    <ul class="nav-links" id="nav-links">
-      <li><a href="index.html#work">work</a></li>
-      <li><a href="https://alfredshingai.substack.com" target="_blank" rel="noopener noreferrer">writing ↗</a></li>
-      <li><a href="index.html#contact">contact</a></li>
-      <li class="nav-theme-toggle">
-        <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
-      </li>
-    </ul>
+  <a href="index.html" class="nav-name">alfred shingai</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html#work">work</a></li>
+    <li><a href="https://alfredshingai.substack.com" target="_blank" rel="noopener noreferrer">writing ↗</a></li>
+    <li><a href="index.html#contact">contact</a></li>
+  </ul>
+  <div class="nav-tools">
+    <button id="theme-toggle" class="nav-icon" aria-label="Toggle theme"></button>
     <button id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
       <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
 
-<main class="page">
-  <div class="error-box">
-    <div class="error-code reveal">404</div>
-    <h1 class="page-title reveal" style="font-size:clamp(24px,4vw,36px)">This page has no <em>clear story.</em></h1>
-    <p class="page-sub reveal" style="margin-bottom:32px">The link is broken or the page moved. Try the work, the writing, or just go home.</p>
-    <div class="hero-actions reveal" style="justify-content:center">
-      <a href="index.html" class="btn-primary">Go home</a>
-      <a href="index.html#work" class="btn-outline">See the work</a>
-    </div>
+<main class="error-box" id="main">
+  <!-- An analyst's kind of not-found: the lookup came back empty. -->
+  <pre class="error-code" aria-label="A Python traceback: KeyError on the requested path"><code>Traceback (most recent call last):
+  File "alfredshingai.dev/serve.py", line 404, in &lt;module&gt;
+    page = pages[path]
+KeyError: '<span id="missing-path">/this/page/</span>'</code></pre>
+  <h1>Nothing at this address.</h1>
+  <p class="lede error-lede">The link is broken, or the page moved. In plain terms: the join returned no rows.</p>
+  <div class="hero-actions">
+    <a href="index.html" class="btn btn-solid">Go home</a>
+    <a href="index.html#work" class="btn">See the work</a>
   </div>
 </main>
 
@@ -62,7 +60,13 @@
   </div>
 </footer>
 
+<script>
+  // the traceback names the path that was actually asked for
+  (function () {
+    var el = document.getElementById('missing-path');
+    try { if (location.pathname !== '/') el.textContent = location.pathname; } catch (e) {}
+  })();
+</script>
 <script src="assets/main.js"></script>
-<script src="assets/backdrop.js" defer></script>
 </body>
 </html>

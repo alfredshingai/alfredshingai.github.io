@@ -9,39 +9,32 @@
   <meta property="og:type" content="article"/>
   <title>Flight Status Dashboard — Case Study · Alfred Shingai</title>
   <link rel="canonical" href="https://alfredshingai.dev/work/flight-status.html"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="preload" href="../assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css"/>
   <link rel="icon" href="../favicon.ico"/>
   <link rel="stylesheet" href="../style.css"/>
   <link rel="stylesheet" href="../assets/site.css"/>
   <script>
     (function () {
-      if ((localStorage.getItem('theme') || 'dark') === 'light') {
-        document.documentElement.classList.add('light-mode');
-      }
+      var html = document.documentElement;
+      html.classList.add('js');
+      if ((localStorage.getItem('theme') || 'dark') === 'light') html.classList.add('light-mode');
     })();
   </script>
 </head>
 <body>
 
 <div id="scroll-progress" aria-hidden="true"></div>
-<div class="cursor-dot" aria-hidden="true"></div>
-<div class="cursor-ring" aria-hidden="true"></div>
 
 <nav>
-  <div class="nav-left">
-    <a href="../index.html" class="nav-name">alfred shingai</a>
-  </div>
-  <div class="nav-right">
-    <ul class="nav-links" id="nav-links">
+  <a href="../index.html" class="nav-name">alfred shingai</a>
+  <ul class="nav-links" id="nav-links">
       <li><a href="../index.html#work">work</a></li>
       <li><a href="https://alfredshingai.substack.com" target="_blank" rel="noopener noreferrer">writing ↗</a></li>
       <li><a href="../index.html#contact">contact</a></li>
-      <li class="nav-theme-toggle">
-        <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
-      </li>
-    </ul>
+  </ul>
+  <div class="nav-tools">
+    <button id="theme-toggle" class="nav-icon" aria-label="Toggle theme"></button>
     <button id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
       <span></span><span></span><span></span>
     </button>

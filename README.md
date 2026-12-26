@@ -5,18 +5,29 @@ One canonical site: portfolio, case studies, and writing. Built as static HTML/C
 ## Structure
 
 ```
-index.html            Home — text-first intro, work ledger, case studies,
-                      messy→clean demo, writing, story, contact
-style.css             Design system + shared chrome (colors live in :root here)
+index.html            Home — "noise in, signal out": a particle hero, about,
+                      the cleaning pipeline, work ledger, dashboard gallery,
+                      numbers, story, writing, contact, a terminal
+style.css             Design tokens + shared chrome (colours, type, nav, buttons;
+                      dark and light themes live in :root here)
 assets/
-  home.css            Homepage layout (Craig-Weiss-style single column)
-  site.css            Shared styles for subpages (case studies, blog, 404)
-  field-notes.css     The messy→clean demo widget
-  field-notes.js      The messy→clean demo interactions
-  backdrop.js         Animated 3D scatter-field backdrop + digit-rain
-                      page transitions (WebGL2, self-gating, no libraries)
-  main.js             Shared JS (theme, nav, reveal, cursor, progress,
-                      footer build stamp)
+  home.css            Homepage layout
+  site.css            Subpages: build stories and the 404
+  fonts/              Self-hosted woff2 + fonts.css (DM Sans, Instrument Serif,
+                      Space Mono) with their OFL licences
+  main.js             Shared JS: theme wipe, mobile menu, scroll progress, reveals,
+                      scrollspy, Harare clock, copy buttons, terminal (/)
+  backdrop.js         The hero scene (raw WebGL2, no library): the monogram drawn in
+                      3,200 points, which break into real market prices and settle
+                      on a least-squares trend as you scroll; plus the digit-rain
+                      page transition (2D canvas)
+  hero-monogram.js    The monogram as point coordinates
+  hero-prices.js      Maize-meal prices (WFP Food Prices for Zimbabwe, via HDX)
+  data/africa.js      Africa outline + country dots (Natural Earth)
+  pipeline.css/.js    The cleaning demo: nine raw rows through trim, type, dedupe, chart
+  graphics.js         The small SVG drawings beside each project in the ledger
+  motion.js           GSAP choreography: counters, timeline draw, gallery pan
+  vendor/             GSAP + ScrollTrigger (gsap.com/standard-license)
   cv/                 CV PDF
 work/                 Case-study pages
   statlab-zim.html    StatLab Zim — build story
@@ -28,18 +39,19 @@ work/                 Case-study pages
   cocacola-retail.html    Coca-Cola — case study
   kevin-cookie.html   Kevin Cookie — case study
 blog posts live on Substack (https://alfredshingai.substack.com) — the site links there only.
-404.html              Not-found page
+404.html              Not-found page, written as a Python traceback
 robots.txt, sitemap.xml
-images/               Project screenshots
+images/               Project screenshots; monogram.webp (the still mark)
 ```
 
 ## Editing
 
-- **Colors:** all tokens are CSS variables in `:root` at the top of `style.css`. Dark and light themes are defined side by side.
-- **New case study:** copy any file in `work/`, update the content, add a row to the work ledger or case-studies list in `index.html`, and add the URL to `sitemap.xml`.
+- **Colours:** all tokens are CSS variables in `:root` at the top of `style.css`. Dark and light themes are defined side by side; the canvas scene reads the same tokens.
+- **New case study:** copy any file in `work/`, update the content, add a row to the work ledger in `index.html` (and a slide to the gallery if it has a screenshot), and add the URL to `sitemap.xml`.
 - **New post:** write and publish on Substack ([Learning as I Go](https://alfredshingai.substack.com)). No blog lives on this site — every writing link points to Substack. Nothing to update here when you publish.
-- Every page needs: the inline theme snippet in `<head>`, `style.css` (+ `assets/site.css` on subpages, `assets/home.css` on the homepage), and `assets/main.js` before `</body>`. Subpages adjust relative paths (`../`).
-- **Backdrop:** `assets/backdrop.js` runs on every page but only boots on capable devices (WebGL2, ≥4 cores, ≥4 GB RAM, desktop width, dark mode, motion allowed) — everyone else just gets the plain background. Debug on a real machine with `sessionStorage.setItem('bg-force','1')` + reload; it logs what it is doing to the console when forced.
+- Every page needs: the inline `js`/theme snippet in `<head>`, `assets/fonts/fonts.css`, `style.css` (+ `assets/site.css` on subpages, `assets/home.css` on the homepage), and `assets/main.js` before `</body>`. Subpages adjust relative paths (`../`).
+- **Hero scene:** `assets/backdrop.js` exits under `prefers-reduced-motion` and without WebGL2 (the still mark stays). Phones draw fewer points at a lower resolution, in the band under the words. To debug, set `sessionStorage.setItem('bg-force','1')` and reload: it logs to the console and exposes `window.__scene.stats()` (points, frames, morph, GL error) and `window.__scene.set(0|1|2)` to jump to the mark, the noise or the trend.
+- **Data in the hero:** real records — WFP Food Prices for Zimbabwe (maize meal, USD per kg, retail), via HDX, CC BY-IGO. `assets/hero-prices.js` is a snapshot; rebuild it from HDX when the prices need refreshing. The map outline is Natural Earth 1:110m (public domain). The pipeline demo and the StatLab histogram are illustrative and say so.
 
 ## Go live on a custom domain (.dev recommended)
 

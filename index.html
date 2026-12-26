@@ -13,21 +13,21 @@
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Alfred Shingai — Data Analyst &amp; Software Developer"/>
   <meta name="twitter:description" content="StatLab Zim, SokoData, Crisis Baseline Kit, Fundo, Who Builds Africa — and the analyst fundamentals behind them."/>
+  <meta name="theme-color" content="#070d19"/>
   <title>Alfred Shingai — Data Analyst &amp; Software Developer</title>
   <link rel="canonical" href="https://alfredshingai.dev/"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
   <link rel="icon" href="favicon.ico"/>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-400.woff2" crossorigin/>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/dm-sans-300700.woff2" crossorigin/>
+  <link rel="stylesheet" href="assets/fonts/fonts.css"/>
   <link rel="stylesheet" href="style.css"/>
-  <link rel="stylesheet" href="assets/field-notes.css"/>
   <link rel="stylesheet" href="assets/home.css"/>
-
+  <link rel="stylesheet" href="assets/pipeline.css"/>
   <script>
     (function () {
-      if ((localStorage.getItem('theme') || 'dark') === 'light') {
-        document.documentElement.classList.add('light-mode');
-      }
+      var html = document.documentElement;
+      html.classList.add('js');
+      if ((localStorage.getItem('theme') || 'dark') === 'light') html.classList.add('light-mode');
     })();
   </script>
 
@@ -51,239 +51,293 @@
 <body>
 
 <div id="scroll-progress" aria-hidden="true"></div>
-<div class="cursor-dot" aria-hidden="true"></div>
-<div class="cursor-ring" aria-hidden="true"></div>
 
-<nav>
-  <div class="nav-left">
-    <a href="index.html" class="nav-name">alfred shingai</a>
-  </div>
-  <div class="nav-right">
-    <ul class="nav-links" id="nav-links">
-      <li><a href="#work" data-nav="work">work</a></li>
-      <li><a href="https://alfredshingai.substack.com" target="_blank" rel="noopener noreferrer">writing ↗</a></li>
-      <li><a href="#contact" data-nav="contact">contact</a></li>
-      <li class="nav-theme-toggle">
-        <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
-      </li>
-    </ul>
+<nav aria-label="Primary">
+  <a href="index.html" class="nav-name">alfred shingai</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#work" data-nav="work">work</a></li>
+    <li><a href="#job" data-nav="job">the job</a></li>
+    <li><a href="https://alfredshingai.substack.com" target="_blank" rel="noopener noreferrer">writing<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+    <li><a href="#contact" data-nav="contact">contact</a></li>
+  </ul>
+  <div class="nav-tools">
+    <button id="nav-term" class="nav-icon" aria-haspopup="dialog" aria-label="Open the terminal" title="Terminal (press /)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+    </button>
+    <button id="theme-toggle" class="nav-icon" aria-label="Switch to the light theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
     <button id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-      <span></span><span></span><span></span>
+      <span></span><span></span>
     </button>
   </div>
 </nav>
 
-<main class="cw">
+<main id="main">
 
-  <!-- Intro -->
-  <header class="cw-intro">
-    <div class="cw-id reveal">
-      <img src="images/personal_logo.png" alt="Alfred Shingai" width="56" height="56"/>
-      <h1>Alfred Shingai</h1>
-    </div>
-    <p class="cw-blurb reveal">
-      <strong>Data analyst &amp; software developer</strong> in Harare, Zimbabwe.
-      Half my work is analysis — cleaning, modeling, and visualizing data. The other half
-      is building the <strong>software</strong> that delivers it: a statistics lab, an open-data
-      API, a source-tracked database. Final-year BSc Applied Statistics @ UZ.
-    </p>
-    <div class="cw-facts reveal">
-      <div class="cw-fact">
-        <span>stack</span>
-        <p>Python · FastAPI · Streamlit · pandas · Power BI · Excel — and pytest, because dashboards deserve tests too.</p>
+  <!-- Opening: the mark, drawn in data, dissolving into noise and settling on a trend -->
+  <header class="hero" id="top" data-hero data-stage="a">
+    <div class="hero-stage">
+      <img class="hero-mark" src="images/monogram.webp" width="256" height="256" alt="" aria-hidden="true"/>
+      <div class="hero-copy">
+        <h1>
+          <span class="hero-name">alfred shingai · data analyst &amp; software developer · harare</span>
+          <span class="hero-title">Noise in.<br/><span class="signal">Signal</span> out.</span>
+        </h1>
+        <p class="hero-lede">I turn messy data into decisions, and build the software that delivers them. <span class="degree">Final-year BSc Applied Statistics, University of Zimbabwe.</span></p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#work">See the work</a>
+          <a class="btn" href="mailto:a@alfredshingai.dev">Email me</a>
+        </div>
       </div>
-      <div class="cw-fact">
-        <span>builds</span>
-        <p>Software, not just notebooks — Streamlit apps, FastAPI services, geospatial pipelines, and AI tooling in Deno + TypeScript. Tested, versioned, documented.</p>
+
+      <div class="hero-caption mono" aria-hidden="true">
+        <span data-stage="a"><span class="scene-only">alfred shingai, in <span data-points>3,200</span> points</span><span class="still-only">the mark, in one line</span></span>
+        <span data-stage="b">each bright point is one real market price · maize meal, USD per kg · <cite>WFP Food Prices for Zimbabwe, via HDX</cite></span>
+        <span data-stage="c">least squares: the trend through the noise</span>
       </div>
-      <div class="cw-fact">
-        <span>now</span>
-        <p><span class="dot"></span><b>4+ projects shipped</b> — 4 of them live on the internet — seeking data analyst roles.</p>
-      </div>
-    </div>
-    <div class="cw-social reveal">
-      <a href="https://github.com/alfredshingai" target="_blank" rel="noopener noreferrer" data-cursor="GitHub"><img src="https://cdn.simpleicons.org/github/8BAFC9" width="14" height="14" alt="" loading="lazy"/>github</a>
-      <a href="https://www.linkedin.com/in/alfred-shingai" target="_blank" rel="noopener noreferrer" data-cursor="LinkedIn"><img src="https://cdn.simpleicons.org/linkedin/8BAFC9" width="14" height="14" alt="" loading="lazy"/>linkedin</a>
-      <a href="https://x.com/alfredshingai" target="_blank" rel="noopener noreferrer" data-cursor="X"><img src="https://cdn.simpleicons.org/x/8BAFC9" width="14" height="14" alt="" loading="lazy"/>x</a>
-      <a href="https://alfredshingai.substack.com" target="_blank" rel="noopener noreferrer" data-cursor="Substack"><img src="https://cdn.simpleicons.org/substack/8BAFC9" width="14" height="14" alt="" loading="lazy"/>substack</a>
-      <a href="mailto:a@alfredshingai.dev" data-cursor="Email"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>email</a>
-      <a href="assets/cv/alfred-shingai-resume.pdf" target="_blank" rel="noopener" data-cursor="CV">cv ↓</a>
+      <p class="hero-status mono"><span class="pulse" aria-hidden="true"></span>harare <time id="harare-time">--:--</time> · open to data analyst roles</p>
+      <p class="hero-hint mono" aria-hidden="true">scroll</p>
     </div>
   </header>
 
-  <!-- Work ledger -->
-  <section class="cw-sec" id="work">
-    <div class="cw-kicker reveal"><i>//</i>WORK</div>
-    <p class="cw-prose reveal" style="margin-bottom:18px">Software I design, build, and run solo — live, documented, or open source.</p>
-    <div class="cw-ledger reveal">
-
-      <article class="cw-row">
-        <div class="cw-year">2026 — now</div>
-        <div class="cw-body">
-          <h3><a href="https://who-builds-africa.vercel.app" target="_blank" rel="noopener noreferrer" data-cursor="Open Database">Who Builds Africa</a> <span>· open database</span></h3>
-          <p>A source-tracked database of who finances, designs, builds, and operates African infrastructure. Every material claim links to a source, a verbatim passage, and an evidence-strength label.</p>
-          <div class="cw-links">
-            <a href="https://who-builds-africa.vercel.app" target="_blank" rel="noopener noreferrer">map ↗</a>
-            <a href="https://github.com/alfredshingai/who_builds_africa" target="_blank" rel="noopener noreferrer">code →</a>
-            <a href="work/who-builds-africa.html">story →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="cw-row">
-        <div class="cw-year">2026</div>
-        <div class="cw-body">
-          <h3><a href="https://sokodata.onrender.com/docs" target="_blank" rel="noopener noreferrer" data-cursor="Live API">SokoData</a> <span>· open data API</span></h3>
-          <p>One clean, documented API for African market prices — 486 markets, 31 commodities, daily USD movers, CPI and FX. Provenance per record, one ETL per dataset.</p>
-          <div class="cw-links">
-            <a href="https://sokodata.onrender.com/docs" target="_blank" rel="noopener noreferrer">api ↗</a>
-            <a href="https://github.com/alfredshingai/SokoData" target="_blank" rel="noopener noreferrer">code →</a>
-            <a href="work/sokodata.html">story →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="cw-row">
-        <div class="cw-year">2026</div>
-        <div class="cw-body">
-          <h3><a href="https://alfredshingai.dev/crisis-baseline-kit" target="_blank" rel="noopener noreferrer" data-cursor="Geospatial">Crisis Baseline Kit</a> <span>· geospatial toolkit</span></h3>
-          <p>Pre-crisis baseline maps and databases from public data — type a country code, get boundaries, population, and zonal stats per district, with full provenance and quality gates that fail bad builds. 50+ African countries, rebuilt weekly by CI.</p>
-          <div class="cw-links">
-            <a href="https://alfredshingai.dev/crisis-baseline-kit" target="_blank" rel="noopener noreferrer">map ↗</a>
-            <a href="https://github.com/alfredshingai/crisis-baseline-kit" target="_blank" rel="noopener noreferrer">code →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="cw-row">
-        <div class="cw-year">2026</div>
-        <div class="cw-body">
-          <h3><a href="https://github.com/alfredshingai/fundo" target="_blank" rel="noopener noreferrer" data-cursor="Open Source">Fundo</a> <span>· AI learning platform</span></h3>
-          <p>100% free and open source, self-hostable: turn PDFs, DOCX, and markdown into study notes, flashcards, and quizzes — SM-2 spaced repetition, course mode, and any AI provider you point it at, or fully offline via Ollama. Deno + TypeScript.</p>
-          <div class="cw-links">
-            <a href="https://github.com/alfredshingai/fundo" target="_blank" rel="noopener noreferrer">code →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="cw-row">
-        <div class="cw-year">2026</div>
-        <div class="cw-body">
-          <h3><a href="https://github.com/alfredshingai/mini-polaris" target="_blank" rel="noopener noreferrer" data-cursor="LLM Evals">mini-polaris</a> <span>· LLM evals</span></h3>
-          <p>Three realistic software-engineering eval tasks mined from my own shipped bugs — a StatLab header-only crash, SokoData ZiG false spikes, a WBA source-less claim. Each with starter code, hidden fixtures, and a 0–100 rubric graded deterministically in CI.</p>
-          <div class="cw-links">
-            <a href="https://github.com/alfredshingai/mini-polaris" target="_blank" rel="noopener noreferrer">code →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="cw-row">
-        <div class="cw-year">2025</div>
-        <div class="cw-body">
-          <h3><a href="https://statlab-zim.streamlit.app" target="_blank" rel="noopener noreferrer" data-cursor="Live App">StatLab Zim</a> <span>· statistics lab</span></h3>
-          <p>An interactive statistics lab: upload a messy CSV, get a 13-metric summary, 6 charts, and 5 tests with plain-language decisions. No SPSS, no syntax. 19 pytest tests.</p>
-          <div class="cw-links">
-            <a href="https://statlab-zim.streamlit.app" target="_blank" rel="noopener noreferrer">live ↗</a>
-            <a href="https://github.com/alfredshingai/statlab-zim" target="_blank" rel="noopener noreferrer">code →</a>
-            <a href="work/statlab-zim.html">story →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="cw-row">
-        <div class="cw-year">2023 — 2024</div>
-        <div class="cw-body">
-          <h3>Data Analyst Intern <span>· two placements</span></h3>
-          <p>Sole analyst on retail and finance data — cleaned 10k+ rows, modeled in Power Query + DAX, shipped dashboards that replaced weekly manual reporting.</p>
-        </div>
-      </article>
-
-      <a class="cw-case" href="https://github.com/alfredshingai?tab=repositories" target="_blank" rel="noopener noreferrer" data-cursor="GitHub">
-        <h3>…and everything else <em>anonymous AI-writing checks, terminal tools, frontend practice — 20+ public repositories.</em> <i>→</i></h3>
-      </a>
-
+  <!-- What I do -->
+  <section class="sec split" id="about" aria-labelledby="about-title">
+    <div class="sec-head reveal">
+      <h2 id="about-title" class="display">Half analysis, half build.</h2>
     </div>
+    <div class="sec-body">
+      <p class="lede reveal">I clean, model and visualise data, then build the software that delivers it: a statistics lab, an open-data API, a source-tracked database.</p>
+      <dl class="facts reveal">
+        <div class="fact"><dt class="mono">stack</dt><dd>Python, pandas, SciPy, Power BI, Excel — and pytest, because dashboards deserve tests too.</dd></div>
+        <div class="fact"><dt class="mono">builds</dt><dd>Streamlit apps, FastAPI services, geospatial pipelines, and AI tooling in Deno + TypeScript. Tested, versioned, documented.</dd></div>
+        <div class="fact"><dt class="mono">now</dt><dd><span class="pulse" aria-hidden="true"></span><b>Six software projects</b>, four of them running live — seeking data analyst roles.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- The job: a messy export, cleaned step by step -->
+  <section class="sec sec-tinted" id="job" aria-labelledby="job-title">
+    <div class="sec-head reveal">
+      <h2 id="job-title" class="display">This is what I do all day.</h2>
+      <p class="lede">A raw market export, nine rows. Watch it become usable.</p>
+    </div>
+
+    <div class="pipeline reveal" data-pipeline>
+      <div class="pipe-top">
+        <span class="pipe-file mono">maize_prices_raw.csv</span>
+        <span class="pipe-badge mono" data-badge>2 duplicates · 2 incomplete · 3 formats</span>
+      </div>
+      <div class="pipe-steps" role="tablist" aria-label="Cleaning steps">
+        <button type="button" role="tab" data-step="0" aria-selected="true">raw</button>
+        <button type="button" role="tab" data-step="1" aria-selected="false" tabindex="-1">trim</button>
+        <button type="button" role="tab" data-step="2" aria-selected="false" tabindex="-1">type</button>
+        <button type="button" role="tab" data-step="3" aria-selected="false" tabindex="-1">dedupe</button>
+        <button type="button" role="tab" data-step="4" aria-selected="false" tabindex="-1">chart</button>
+      </div>
+      <div class="pipe-view">
+        <table class="pipe-table">
+          <thead><tr><th scope="col">market</th><th scope="col">commodity</th><th scope="col">price</th><th scope="col">date</th></tr></thead>
+          <tbody data-rows>
+            <tr><td>Harare </td><td>Maize </td><td>1250</td><td>2026-01-04</td></tr>
+            <tr><td>harare</td><td>maize</td><td>1250</td><td>04/01/2026</td></tr>
+            <tr><td>HARARE</td><td>Maize</td><td></td><td>2026-01-04</td></tr>
+            <tr><td>Bulawayo</td><td>Maize</td><td>1280</td><td>05/01/2026</td></tr>
+            <tr><td></td><td>Maize</td><td>1250</td><td>2026-01-04</td></tr>
+            <tr><td>Mutare </td><td>beans</td><td>2,100</td><td>2026-01-05</td></tr>
+            <tr><td>Harare</td><td>Maize </td><td>1350</td><td>2026-01-05</td></tr>
+            <tr><td> Gweru</td><td>Maize</td><td>1300</td><td>2026-01-04</td></tr>
+            <tr><td>mutare</td><td>Beans</td><td>2100</td><td>2026-01-05</td></tr>
+          </tbody>
+        </table>
+        <svg class="pipe-chart" data-chart viewBox="0 0 360 200" aria-hidden="true"></svg>
+      </div>
+      <div class="pipe-foot">
+        <p class="pipe-note mono" data-note aria-live="polite">nine rows as they arrived. illustrative sample.</p>
+        <button type="button" class="pipe-play mono" data-play>play</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work ledger -->
+  <section class="sec" id="work" aria-labelledby="work-title">
+    <div class="sec-head reveal">
+      <h2 id="work-title" class="display">Software I design, build and run solo.</h2>
+      <p class="lede">Live, documented, or open source. The small drawings are made from each project's own numbers.</p>
+    </div>
+
+    <ol class="ledger">
+      <li class="row reveal" data-pixel-row>
+        <span class="row-year mono">2026 — now</span>
+        <div>
+          <h3><a href="https://who-builds-africa.vercel.app" target="_blank" rel="noopener noreferrer">Who Builds Africa</a> <span class="kind">· open database</span></h3>
+          <p class="desc">A source-tracked database of who finances, designs, builds, and operates African infrastructure. Every material claim links to a source, a verbatim passage, and an evidence-strength label.</p>
+          <p class="row-links mono"><a href="https://who-builds-africa.vercel.app" target="_blank" rel="noopener noreferrer">map</a><a href="https://github.com/alfredshingai/who_builds_africa" target="_blank" rel="noopener noreferrer">source</a><a href="work/who-builds-africa.html">story</a></p>
+        </div>
+        <figure class="gfx" data-gfx="wba" aria-hidden="true"></figure>
+      </li>
+
+      <li class="row reveal" data-pixel-row>
+        <span class="row-year mono">2026</span>
+        <div>
+          <h3><a href="https://sokodata.onrender.com/docs" target="_blank" rel="noopener noreferrer">SokoData</a> <span class="kind">· open data API</span></h3>
+          <p class="desc">One clean, documented API for African market prices — <span data-count="486">486</span> markets, <span data-count="31">31</span> commodities, daily USD movers, CPI and FX. Provenance per record, one ETL per dataset.</p>
+          <p class="row-links mono"><a href="https://sokodata.onrender.com/docs" target="_blank" rel="noopener noreferrer">api</a><a href="https://github.com/alfredshingai/SokoData" target="_blank" rel="noopener noreferrer">source</a><a href="work/sokodata.html">story</a></p>
+        </div>
+        <figure class="gfx" data-gfx="soko" aria-hidden="true"></figure>
+      </li>
+
+      <li class="row reveal" data-pixel-row>
+        <span class="row-year mono">2026</span>
+        <div>
+          <h3><a href="https://alfredshingai.dev/crisis-baseline-kit" target="_blank" rel="noopener noreferrer">Crisis Baseline Kit</a> <span class="kind">· geospatial toolkit</span></h3>
+          <p class="desc">Pre-crisis baseline maps and databases from public data: type a country code, get boundaries, population, and zonal stats per district, with full provenance and quality gates that fail bad builds. <span data-count="50">50</span>+ African countries, rebuilt weekly by CI.</p>
+          <p class="row-links mono"><a href="https://alfredshingai.dev/crisis-baseline-kit" target="_blank" rel="noopener noreferrer">map</a><a href="https://github.com/alfredshingai/crisis-baseline-kit" target="_blank" rel="noopener noreferrer">source</a></p>
+        </div>
+        <figure class="gfx" data-gfx="cbk" aria-hidden="true"></figure>
+      </li>
+
+      <li class="row reveal" data-pixel-row>
+        <span class="row-year mono">2026</span>
+        <div>
+          <h3><a href="https://github.com/alfredshingai/fundo" target="_blank" rel="noopener noreferrer">Fundo</a> <span class="kind">· AI learning platform</span></h3>
+          <p class="desc">Free and open source, self-hostable: turn PDFs, DOCX, and markdown into study notes, flashcards, and quizzes. SM-2 spaced repetition, course mode, and any AI provider you point it at, or fully offline via Ollama. Deno + TypeScript.</p>
+          <p class="row-links mono"><a href="https://github.com/alfredshingai/fundo" target="_blank" rel="noopener noreferrer">source</a></p>
+        </div>
+        <figure class="gfx" data-gfx="fundo" aria-hidden="true"></figure>
+      </li>
+
+      <li class="row reveal" data-pixel-row>
+        <span class="row-year mono">2026</span>
+        <div>
+          <h3><a href="https://github.com/alfredshingai/mini-polaris" target="_blank" rel="noopener noreferrer">mini-polaris</a> <span class="kind">· LLM evals</span></h3>
+          <p class="desc">Three software-engineering eval tasks mined from my own shipped bugs: a StatLab header-only crash, SokoData ZiG false spikes, a WBA source-less claim. Each with starter code, hidden fixtures, and a 0–100 rubric graded deterministically in CI.</p>
+          <p class="row-links mono"><a href="https://github.com/alfredshingai/mini-polaris" target="_blank" rel="noopener noreferrer">source</a></p>
+        </div>
+        <figure class="gfx" data-gfx="polaris" aria-hidden="true"></figure>
+      </li>
+
+      <li class="row reveal" data-pixel-row>
+        <span class="row-year mono">2025</span>
+        <div>
+          <h3><a href="https://statlab-zim.streamlit.app" target="_blank" rel="noopener noreferrer">StatLab Zim</a> <span class="kind">· statistics lab</span></h3>
+          <p class="desc">An interactive statistics lab: upload a messy CSV, get a <span data-count="13">13</span>-metric summary, <span data-count="6">6</span> charts, and <span data-count="5">5</span> tests with plain-language decisions. No SPSS, no syntax. <span data-count="19">19</span> pytest tests.</p>
+          <p class="row-links mono"><a href="https://statlab-zim.streamlit.app" target="_blank" rel="noopener noreferrer">live</a><a href="https://github.com/alfredshingai/statlab-zim" target="_blank" rel="noopener noreferrer">source</a><a href="work/statlab-zim.html">story</a></p>
+        </div>
+        <figure class="gfx" data-gfx="statlab" aria-hidden="true"></figure>
+      </li>
+
+      <li class="row reveal" data-pixel-row>
+        <span class="row-year mono">2023 — 2024</span>
+        <div>
+          <h3>Data analyst intern <span class="kind">· two placements</span></h3>
+          <p class="desc">Sole analyst on retail and finance data: cleaned 10k+ rows, modelled in Power Query and DAX, shipped dashboards that replaced weekly manual reporting.</p>
+        </div>
+      </li>
+    </ol>
+
+    <p class="more reveal"><a class="link" href="https://github.com/alfredshingai?tab=repositories" target="_blank" rel="noopener noreferrer">…and everything else<span class="visually-hidden"> (opens in a new tab)</span></a> <span class="mono">— 20+ public repositories</span></p>
   </section>
 
   <!-- Case studies -->
-  <section class="cw-sec" id="cases">
-    <div class="cw-kicker reveal"><i>//</i>CASE STUDIES</div>
-    <div class="cw-ledger reveal">
-      <a class="cw-case" href="work/bank-churn.html" data-cursor="Case Study"><h3>Bank Customer Churn <em>AUC 0.868 — but the insight is cheaper than the model.</em> <i>→</i></h3></a>
-      <a class="cw-case" href="work/bike-sales.html" data-cursor="Case Study"><h3>Bike Sales <em>1,000 customers. One clear segment.</em> <i>→</i></h3></a>
-      <a class="cw-case" href="work/flight-status.html" data-cursor="Dashboard"><h3>Flight Status <em>"Which airline should we rebook on?" One filter, not five.</em> <i>→</i></h3></a>
-      <a class="cw-case" href="work/cocacola-retail.html" data-cursor="Report"><h3>Coca-Cola Retailers <em>9,648 invoice rows — which pack, which retailer, where.</em> <i>→</i></h3></a>
-      <a class="cw-case" href="work/kevin-cookie.html" data-cursor="Dashboard"><h3>Kevin Cookie Company <em>Prototyped in pandas, delivered in Power BI.</em> <i>→</i></h3></a>
+  <section class="sec" id="cases" aria-labelledby="cases-title">
+    <div class="sec-head reveal">
+      <h2 id="cases-title" class="display">Five dashboards. One question each.</h2>
     </div>
+    <div class="pan" data-pan>
+      <ul class="pan-track">
+        <li class="slide"><a href="work/bank-churn.html"><figure><div class="slide-img"><img src="images/Bank_Customer_Churn.png" width="1266" height="661" loading="lazy" alt="Dashboard from the bank customer churn case study"/></div><figcaption><b>Bank Customer Churn</b><span>AUC 0.868 — but the insight is cheaper than the model.</span></figcaption></figure></a></li>
+        <li class="slide"><a href="work/bike-sales.html"><figure><div class="slide-img"><img src="images/Bike_Sales_Dashboard.png" width="932" height="534" loading="lazy" alt="Dashboard from the bike sales case study"/></div><figcaption><b>Bike Sales</b><span>1,000 customers. One clear segment.</span></figcaption></figure></a></li>
+        <li class="slide"><a href="work/flight-status.html"><figure><div class="slide-img"><img src="images/Flight_Status_Dashboard.png" width="1043" height="549" loading="lazy" alt="Dashboard from the flight status case study"/></div><figcaption><b>Flight Status</b><span>"Which airline should we rebook on?" One filter, not five.</span></figcaption></figure></a></li>
+        <li class="slide"><a href="work/cocacola-retail.html"><figure><div class="slide-img"><img src="images/CocaCola%20USA%20Retailer%20Analysis.png" width="1366" height="768" loading="lazy" alt="Dashboard from the Coca-Cola retailer case study"/></div><figcaption><b>Coca-Cola Retailers</b><span>9,648 invoice rows — which pack, which retailer, where.</span></figcaption></figure></a></li>
+        <li class="slide"><a href="work/kevin-cookie.html"><figure><div class="slide-img"><img src="images/Kevin_Cookie_Company_Sales_Dashboard.png" width="1090" height="603" loading="lazy" alt="Dashboard from the Kevin Cookie Company case study"/></div><figcaption><b>Kevin Cookie Company</b><span>Prototyped in pandas, delivered in Power BI.</span></figcaption></figure></a></li>
+      </ul>
+    </div>
+    <p class="pan-index mono" data-pan-index aria-hidden="true"><span>1 / 5</span><span>scroll or swipe</span></p>
   </section>
 
-  <!-- Signature demo -->
-  <section class="cw-sec" id="demo">
-    <div class="cw-kicker reveal"><i>//</i>THE JOB</div>
-    <div class="fn-demo reveal">
-      <div class="fn-demo-top"><span class="fn-file">▦ maize_prices_raw.csv — 6 rows</span>
-        <div class="fn-toggle"><button id="fn-mess" class="active">messy</button><button id="fn-clean">cleaned ✓</button></div>
-        <span id="fn-status" class="fn-badge">4 duplicates · 3 blanks · 2 formats</span></div>
-      <div class="fn-tablewrap"><table class="fn-table">
-        <thead><tr><th>market</th><th>commodity</th><th>price</th><th>date</th><th>status</th></tr></thead>
-        <tbody id="fn-tbody"></tbody>
-      </table></div>
-      <div class="fn-foot"><div class="fn-progress"><i id="fn-bar"></i></div><span id="fn-foot">raw export → press cleaned.</span></div>
+  <!-- By the numbers -->
+  <section class="sec numbers" aria-labelledby="numbers-title">
+    <h2 id="numbers-title" class="visually-hidden">By the numbers</h2>
+    <dl class="reveal">
+      <div><dd><span data-count="20">20</span>+</dd><dt>public repositories, tests before features</dt></div>
+      <div><dd><span data-count="10">10</span>k+</dd><dt>rows cleaned as the sole analyst on internship</dt></div>
+      <div><dd><span data-count="4">4</span></dd><dt>products live on the internet</dt></div>
+      <div><dd><span data-count="19">19</span></dd><dt>pytest tests inside StatLab Zim</dt></div>
+    </dl>
+  </section>
+
+  <!-- Story -->
+  <section class="sec split" id="story" aria-labelledby="story-title">
+    <div class="sec-head reveal">
+      <h2 id="story-title" class="display">Career changer, yes. Beginner, no.</h2>
+      <p class="lede">I ran spreadsheets long before I ran models.</p>
+    </div>
+    <div class="sec-body">
+      <ol class="timeline" data-timeline>
+        <li class="reveal"><span class="mono">2023 — 2024</span><div><h3>Data analyst intern, two placements</h3><p>Sole analyst on retail and finance data: cleaned 10k+ rows, modelled in Power Query and DAX, shipped dashboards that replaced weekly manual reporting. Learned how systems with real stakeholders work, and how they fail.</p></div></li>
+        <li class="reveal"><span class="mono">2024 — now</span><div><h3>BSc Applied Statistics, University of Zimbabwe</h3><p>Final year. Statistical inference, regression, experimental design. A p-value without context is just a number; a good chart answers the question before it is asked.</p></div></li>
+        <li class="reveal"><span class="mono">2025</span><div><h3>StatLab Zim</h3><p>Built as a study aid for classmates, then shipped: a CSV in, a 13-metric summary, 6 charts and 5 tests out, with plain-language decisions.</p></div></li>
+        <li class="reveal"><span class="mono">2026</span><div><h3>SokoData, Crisis Baseline Kit, Who Builds Africa, Fundo, mini-polaris</h3><p>The software started because I kept wanting tools that did not exist, so I taught myself to build them.</p></div></li>
+      </ol>
+      <blockquote class="pull display reveal"><p>Find the honest answer, then build the thing that <span class="signal">delivers it.</span></p></blockquote>
     </div>
   </section>
 
   <!-- Writing -->
-  <section class="cw-sec" id="writing">
-    <div class="cw-kicker reveal"><i>//</i>WRITING</div>
-    <p class="cw-prose reveal">
-      Longer essays live on <a href="https://alfredshingai.substack.com" target="_blank" rel="noopener noreferrer" data-cursor="Substack">Substack — Learning as I Go</a>:
-      building data products, statistics without the jargon, and shipping small.
-      <a href="https://alfredshingai.substack.com/subscribe" target="_blank" rel="noopener noreferrer" data-cursor="Subscribe">Subscribe ↗</a>
-    </p>
-  </section>
-
-  <!-- Story -->
-  <section class="cw-sec" id="story">
-    <div class="cw-kicker reveal"><i>//</i>STORY</div>
-    <p class="cw-prose reveal">
-      I am finishing a BSc in Applied Statistics at the University of Zimbabwe. Two analyst
-      internships taught me the job: clean 10k+ rows, keep the numbers honest, ship dashboards
-      people actually open.
-    </p>
-    <p class="cw-prose reveal">
-      The software started because I kept wanting tools that didn't exist, so I taught myself to
-      build them. Four products live on the internet now — a statistics lab, an open-data API for
-      African markets, a geospatial crisis toolkit, a learning platform — and 4+ more shipped as
-      open source: an LLM-eval harness, an anonymous AI-writing checker, a terminal timer.
-      Twenty-plus repositories, tests before features.
-    </p>
-    <p class="cw-prose reveal">
-      The plan doesn't change after graduation: find the honest answer, then build the thing
-      that delivers it.
-    </p>
+  <section class="sec split" id="writing" aria-labelledby="writing-title">
+    <div class="sec-head reveal">
+      <h2 id="writing-title" class="display">Learning as I go.</h2>
+    </div>
+    <div class="sec-body stack reveal">
+      <p class="lede">Longer essays live on Substack: building data products, statistics without the jargon, and shipping small.</p>
+      <div class="hero-actions"><a class="btn" href="https://alfredshingai.substack.com" target="_blank" rel="noopener noreferrer">Read the essays</a><a class="link" href="https://alfredshingai.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe</a></div>
+    </div>
   </section>
 
   <!-- Contact -->
-  <section class="cw-sec" id="contact">
-    <div class="cw-kicker reveal"><i>//</i>CONTACT</div>
-    <p class="cw-prose reveal">
-      Open to interesting problems, collaborations, and conversations about data, dashboards, or the
-      next StatLab feature. Best way in: <a href="mailto:a@alfredshingai.dev" data-cursor="Email">a@alfredshingai.dev</a>
-      or <a href="mailto:tinonetsanaa@gmail.com" data-cursor="Email">tinonetsanaa@gmail.com</a>
-      — available remote or in-office.
-    </p>
+  <section class="sec contact" id="contact" aria-labelledby="contact-title">
+    <div class="reveal">
+      <h2 id="contact-title" class="display">Open to interesting problems.</h2>
+    </div>
+    <p class="lede reveal">Data, dashboards, or the next StatLab feature. Available remote or in-office.</p>
+    <div class="email-line reveal">
+      <a class="email" href="mailto:a@alfredshingai.dev">a@alfredshingai.dev</a>
+      <button type="button" class="copy" data-copy="a@alfredshingai.dev">copy</button>
+    </div>
+    <ul class="social reveal">
+      <li><a href="https://github.com/alfredshingai" target="_blank" rel="noopener noreferrer">github</a></li>
+      <li><a href="https://www.linkedin.com/in/alfred-shingai" target="_blank" rel="noopener noreferrer">linkedin</a></li>
+      <li><a href="https://x.com/alfredshingai" target="_blank" rel="noopener noreferrer">x</a></li>
+      <li><a href="https://alfredshingai.substack.com" target="_blank" rel="noopener noreferrer">substack</a></li>
+      <li><a href="assets/cv/alfred-shingai-resume.pdf" target="_blank" rel="noopener">cv (pdf)</a></li>
+    </ul>
   </section>
 
 </main>
 
-<footer class="cw-footer">
+<footer class="site-footer">
   <span>© 2026 Alfred Shingai · Harare</span>
   <span>built <span id="built">—</span></span>
-  <span><a href="https://github.com/alfredshingai/alfredshingai.github.io" target="_blank" rel="noopener noreferrer">source ↗</a> · alfredshingai.dev</span>
+  <span><a href="https://github.com/alfredshingai/alfredshingai.github.io" target="_blank" rel="noopener noreferrer">source</a> · no cookies, no trackers</span>
 </footer>
 
+<dialog class="term" id="term" aria-labelledby="term-title">
+  <h2 id="term-title" class="visually-hidden">Terminal</h2>
+  <div class="term-bar"><span>alfred@harare:~</span><button type="button" data-term-close>esc to close</button></div>
+  <div class="term-log" data-term-log></div>
+  <form class="term-line" data-term-form><label for="term-input">$</label><input id="term-input" autocomplete="off" autocapitalize="off" spellcheck="false"/></form>
+</dialog>
+
+<script src="assets/hero-monogram.js"></script>
+<script src="assets/hero-prices.js"></script>
+<script src="assets/data/africa.js"></script>
 <script src="assets/main.js"></script>
-<script src="assets/field-notes.js"></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/graphics.js" defer></script>
+<script src="assets/pipeline.js" defer></script>
 <script src="assets/backdrop.js" defer></script>
 
 </body>
